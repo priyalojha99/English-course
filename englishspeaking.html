@@ -1,0 +1,1712 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learn English Speaking Course in 30 Days</title>
+<style>
+body{
+font-family:Arial;
+margin:0;
+background:linear-gradient(pink, blue);
+text-align:center;
+}
+#startPage{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+background:linear-gradient(pink,blue);
+color:black;
+}
+#mainPage{
+display:none;
+padding:20px;
+ 
+ <img id="photo"...>
+}
+h1{
+
+color:black;
+}
+.dayBtn{
+width:90%;
+max-width:450px;
+padding:15px;
+margin:10px;
+font-size:18px;
+background:linear-gradient(purple ,pink,purple);
+color:black;
+border:none;
+border-radius:10px;
+cursor:pointer;
+}
+.modal{
+display:none;
+position:fixed;
+left:0;
+top:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.7);
+}
+.modal-content{
+background:white;
+width:90%;
+max-width:800px;
+max-height:80%;
+overflow:auto;
+margin:5% auto;
+padding:20px;
+border-radius:15px;
+}
+#lessonText{
+font-size:20px;
+color:#e91e63;
+text-align:left;
+}
+button{
+padding:10px 20px;
+margin:5px;
+cursor:pointer;
+ background:pink;
+ color: brown;
+}
+</style>
+</head>
+
+<body>
+
+
+  <div id="startPage">
+   
+   
+   
+   <!-- File choose karne ka button aur image display element -->
+<input type="file" accept="image/*" onchange="loadImage(event)">
+<img id="photo" src="" alt="Uploaded Photo" style="display:none; width:150px; height:150px; margin:10px auto; border-radius:50%;">
+   
+   
+   
+ <u><h1>Start Learning English</h1></u>
+ 
+ <button onclick="startCourse()"><u><h2>click here to start</h2></u>
+  
+ </button>
+</div>
+
+
+<div id="mainPage">
+<h1>Learn English Speaking Course in 30 Days</h1>
+
+<br><br>
+
+<button class="dayBtn" onclick="showLesson('day1')">Day 1 - Greetings</button>
+<button class="dayBtn" onclick="showLesson('day2')">Day 2 - Introduction</button>
+<button class="dayBtn" onclick="showLesson('day3')">Day 3 - Alphabets</button>
+<button class="dayBtn" onclick="showLesson('day4')">Day 4 - Silent Letters</button>
+<button class="dayBtn" onclick="showLesson('day5')">Day 5 - Numerals 1-100</button>
+<button class="dayBtn" onclick="showLesson('day6')">Day 6 - Speaking Manners</button>
+<button class="dayBtn" onclick="showLesson('day7')">Day 7 - exclamation</button>
+<button class="dayBtn" onclick="showLesson('day8')">Day 8 - grammar</button>
+<button class="dayBtn" onclick="showLesson('day9')">Day 9 - use of have verb</button>
+<button class="dayBtn" onclick="showLesson('day10')">Day 10 - modal verb</button>
+<button class="dayBtn" onclick="showLesson('day11')">Day 11 - tenses</button>
+<button class="dayBtn" onclick="showLesson('day12')">Day 12 - active voice and passive voice</button>
+<button class="dayBtn" onclick="showLesson('day13')">Day 13 - direct and indirect</button>
+<button class="dayBtn" onclick="showLesson('day14')">Day 14 - daily routine</button>
+<button class="dayBtn" onclick="showLesson('day15')">Day 15 - meeting and parting</button>
+<button class="dayBtn" onclick="showLesson('day16')">Day 16 - congratulations and good wishes</button>
+<button class="dayBtn" onclick="showLesson('day17')">Day 17 - arrival of a guest</button>
+<button class="dayBtn" onclick="showLesson('day18')">Day 18 - when you are at home</button>
+<button class="dayBtn" onclick="showLesson('day19')">Day 19 - weather</button>
+<button class="dayBtn" onclick="showLesson('day20')">Day 20 - teacher and student conversation</button>
+<button class="dayBtn" onclick="showLesson('day21')">Day 21 - mother and daughter conversation</button>
+<button class="dayBtn" onclick="showLesson('day22')">Day 22 - a shopkeeper and a customer conversation</button>
+<button class="dayBtn" onclick="showLesson('day23')">Day 23 - permission,affection,annoyance and negation</button>
+<button class="dayBtn" onclick="showLesson('day24')">Day 24 - at lunch and at dinner</button>
+ <button class="dayBtn" onclick="showLesson('day25')">Day 25 - a new student and the teacher conversation</button>
+<button class="dayBtn" onclick="showLesson('day26')">Day 26 - animals</button>
+<button class="dayBtn" onclick="showLesson('day27')">Day 27 - getting ready for office</button>
+<button class="dayBtn" onclick="showLesson('day28')">Day 28 - at police station</button>
+<button class="dayBtn" onclick="showLesson('day29')">Day 29 - at the post office</button>
+<button class="dayBtn" onclick="showLesson('day30')">Day 30 - online and offline shopping speech</button>
+
+</div>
+
+<div class="modal" id="popup">
+
+<div class="modal-content">
+
+<div id="lessonText"></div>
+
+<button onclick="changeColor()">Change Color</button>
+<button onclick="closeLesson()">Close</button>
+
+</div>
+
+</div>
+
+<script>
+
+function startCourse(){
+document.getElementById("startPage").style.display="none";
+document.getElementById("mainPage").style.display="block";
+}
+
+function loadImage(event){
+ let img=document.getElementById("photo");
+img.src=URL.createObjectURL(event.target.files[0]);
+img.style.display="block";
+}
+
+const lessons = {
+
+day1: `
+ <ol>
+<h2>Greetings</h2>
+ 
+<li>Hello = नमस्ते</li><br>
+<li>Good Morning = सुप्रभात</li><br>
+<li>Good Afternoon = नमस्कार</li><br>
+<li>Good Evening = शुभ संध्या</li><br>
+<li>Good Night = शुभ रात्रि</li><br>
+<li>How are you? = आप कैसे हैं?</li><br>
+<li>I am fine = मैं ठीक हूँ</li><br>
+<li>Nice to meet you = आपसे मिलकर खुशी हुई</li>
+ </ol>
+`,
+ 
+
+day2: `
+<h2>Professional Introduction</h2>
+
+Hello Everyone.<br><br>
+good morning<br>
+thank you sir/ma,am for giving me this opportunity to introduce myself<br>
+My name is priyal.<br>
+I am from India.<br>
+I am an English learner.<br>
+I am passionate about learning English.<br>
+Thank you for this opportunity.<br>
+Nice to meet you all.
+`,
+
+day3: `
+<h2>Hindi Alphabet</h2>
+<ol>
+
+<li>A – अ (Apple – सेब)</li><br>
+<li>Aa – आ (Aam – आम)</li><br>
+<li>I – इ (Ink – स्याी)</li><br>
+<li>Ee – ई (Eagle – चील)</li><br>
+<li>U – उ (Umbrella – छाता)</li><br>
+<li>Oo – ऊ (Oon – ऊन)</li><br>
+<li>Ae – ए (Aeroplane – हवाई जहाज)</li><br>
+<li>Ai – ऐ (Air – हवा)</li><br>
+<li>O – ओ (Orange – संतरा)</li><br>
+<li>Au – औ (Aura – आभा)</li><br>
+<li>Ah – अः (Visarga sound – संस्कृत ध्वनि</li><br>
+<hr>
+</ol>
+<h2>K to Gy (Consonants) in English + Hindi</h2>
+<ol>
+<li>K – क (Kite – पतंग)</li><br>
+
+<li>Kh – ख (Khana – खाना)</li><br>
+
+<li>G – ग (Goat – बकरी)</li><br>
+
+<li>Gh – घ (Ghadi – घड़ी)</li><br>
+
+<li>C – च (Cat – बिल्ली)</li><br>
+
+<li>Ch – छ (Chair – कुर्सी)</li><br>
+
+<li>J – ज (Jug – जग)</li><br>
+
+<li>Jh – झ (Jhanda – झंडा)</li><br>
+
+<li>T – ट (Top – लट्टू)</li><br>
+
+<li>Th – ठ (Thali – थाली)</li><br>
+
+<li>D – ड (Dog – कुत्ता)</li><br>
+
+<li>Dh – ढ (Dhol – ढोल)</li><br>
+
+<li>N – न (Nest – घोंसला)</li><br>
+
+<li>P – प (Parrot – तोता)</li><br>
+
+<li>Ph – फ (Phone – फोन)</li><br>
+
+<li>B – ब (Ball – गेंद)</li><br>
+
+<li>Bh – भ (Bharat – भारत)</li><br>
+
+<li>M – म (Mango – आम)</li><br>
+
+<li>Y – य (Yak – याक)</li><br>
+
+<li>R – र (Rose – गुलाब)</li><br>
+
+<li>L – ल (Lion – शेर)</li><br>
+
+<li>V – व (Van – वैन)</li><br>
+
+<li>Sh – श (Shirt – शर्ट)</li><br>
+
+<li>S – स (Sun – सूरज)</li><br>
+
+<li>H – ह (Horse – घोड़ा)</li><br>
+
+<li>Ksh – क्ष (Kshama – क्षमा)</li><br>
+
+<li>Gy – ज्ञ  (Gyan – ज्ञान) </li><br>
+<h2>English Alphabet</h2>
+</ol>
+A B C D E F G H I J K L M N O P Q R S T U V W X Y Z
+`,
+
+day4: `
+<h2>50 Silent Letter Words</h2>
+<ol>
+
+
+<li>Knife – चाकू (K silent)</li><br>
+
+<li>Know – जानना (K silent)</li><br>
+
+<li>Knee – घुटना (K silent)</li><br>
+
+<li>Knock – खटखटाना (K silent)</li><br>
+
+<li>Knuckle – उंगली का जोड़ (K silent)</li><br>
+
+<li>Write – लिखना (W silent)</li><br>
+
+<li>Wrong – गलत (W silent)</li><br>
+
+<li>Wrist – कलाई (W silent)</li><br>
+
+<li>Wrap – लपेटना (W silent)</li><br>
+
+<li>Wreck – नष्ट करना (W silent)</li><br>
+
+<li>Thumb – अंगूठा (B silent)</li><br>
+
+<li>Doubt – संदेह (B silent)</li><br>
+
+<li>Debt – कर्ज़ (B silent)</li><br>
+
+<li>Lamb – मेमना (B silent)</li><br>
+
+<li>Comb – कंघी (B silent)</li><br>
+
+<li>Bomb – बम (B silent)</li><br>
+
+<li>Castle – किला (T silent)</li><br>
+
+<li>Listen – सुनना (T silent)</li><br>
+
+<li>Fasten – बाँधना (T silent)</li><br>
+
+<li>Christmas – क्रिसमस (T silent)</li><br>
+
+<li>Often – अक्सर (T कभी silent)</li><br>
+
+<li>Honest – ईमानदार (H silent)</li><br>
+
+<li>Hour – घंटा (H silent)</li><br>
+
+<li>Honour – सम्मान (H silent)</li><br>
+
+<li>Heir – उत्तराधिकारी (H silent)</li><br>
+
+<li>Ghost – भूत (H silent)</li><br>
+
+<li>Gnome – बौना (G silent)</li><br>
+
+<li>Sign – संकेत (G silent)</li><br>
+
+<li>Foreign – विदेशी (G silent)</li><br>
+
+<li>Campaign – अभियान (G silent)</li><br>
+
+<li>Light – प्रकाश (GH silent)</li><br>
+
+<li>Night – रात (GH silent)</li><br>
+
+<li>Right – सही (GH silent)</li><br>
+
+<li>Daughter – बेटी (GH silent)</li><br>
+
+<li>Thought – विचार (GH silent)</li><br>
+
+<li>Half – आधा (L silent)</li><br>
+
+<li>Calm – शांत (L silent)</li><br>
+
+<li>Palm – हथेली (L silent)</li><br>
+
+<li>Walk – चलना (L silent)</li><br>
+
+<li>Talk – बात करना (L silent)</li><br>
+
+<li>Chalk – चॉक (L silent)</li><br>
+
+<li>Could – सकता था (L silent)</li><br>
+
+<li>Would – करता/करता था (L silent)</li><br>
+
+<li>Should – चाहिए (L silent)</li><br>
+
+<li>Psychology – मनोविज्ञान (P silent)</li><br>
+
+<li>Pneumonia – निमोनिया (P silent)</li><br>
+
+<li>Receipt – रसीद (P silent)</li><br>
+
+<li>Island – द्वीप (S silent)</li><br>
+
+<li>Aisle – गलियारा (S silent)</li><br>
+
+<li>Scene – दृश्य (C silent)</li><br>
+ </ol>
+`,
+
+day5: `
+<h2>Numerals</h2>
+
+<ol>
+
+1 to 100 Counting (English – Hindi)
+<li>1 = One = एक</li> <br>
+<li>2 = Two = दो</li><br>
+<li>3 = Three = तीन</li><br>
+<li>4 = Four = चार</li><br>
+<li>5 = Five = पाँच</li><br>
+<li>6 = Six = छह</li><br>
+<li>7 = Seven = सात</li><br>
+<li>8 = Eight = आठ</li><br>
+<li>9 = Nine = नौ</li><br>
+<li>10 = Ten = दस</li><br>
+
+<li>11 = Eleven = ग्यारह</li><br>
+<li>12 = Twelve = बारह</li><br>
+<li>13 = Thirteen = तेरह</li><br>
+<li>14 = Fourteen = चौदह</li><br>
+<li>15 = Fifteen = पंद्रह</li><br>
+<li>16 = Sixteen = सोलह</li><br>
+<li>17 = Seventeen = सत्रह</li><br>
+<li>18 = Eighteen = अठारह</li><br>
+<li>19 = Nineteen = उन्नीस</li><br>
+<li>20 = Twenty = बीस</li><br>
+
+<li>21 = Twenty-One = इक्कीस</li><br>
+<li>22 = Twenty-Two = बाईस</li><br>
+<li>23 = Twenty-Three = तेईस</li><br>
+<li>24 = Twenty-Four = चौबीस</li><br>
+<li>25 = Twenty-Five = पच्चीस</li><br>
+<li>26 = Twenty-Six = छब्बीस</li><br>
+<li>27 = Twenty-Seven = सत्ताईस</li><br>
+<li>28 = Twenty-Eight = अट्ठाईस</li><br>
+<li>29 = Twenty-Nine = उनतीस</li><br>
+<li>30 = Thirty = तीस</li><br>
+
+<li>31 = Thirty-One = इकतीस</li><br>
+<li>32 = Thirty-Two = बत्तीस</li><br>
+<li>33 = Thirty-Three = तैंतीस</li><br>
+<li>34 = Thirty-Four = चौंतीस</li><br>
+<li>35 = Thirty-Five = पैंतीस</li><br>
+<li>36 = Thirty-Six = छत्तीस</li><br>
+<li>37 = Thirty-Seven = सैंतीस</li><br>
+<li>38 = Thirty-Eight = अड़तीस</li><br>
+<li>39 = Thirty-Nine = उनतालीस</li><br>
+<li>40 = Forty = चालीस</li><br>
+
+<li>41 = Forty-One = इकतालीस</li><br>
+<li>42 = Forty-Two = बयालीस</li><br>
+<li>43 = Forty-Three = तैंतालीस</li><br>
+<li>44 = Forty-Four = चवालीस</li><br>
+<li>45 = Forty-Five = पैंतालीस</li><br>
+<li>46 = Forty-Six = छियालीस</li><br>
+<li>47 = Forty-Seven = सैंतालीस</li><br>
+<li>48 = Forty-Eight = अड़तालीस</li><br>
+<li>49 = Forty-Nine = उनचास</li><br>
+<li>50 = Fifty = पचास</li><br>
+
+<li>51 = Fifty-One = इक्यावन</li><br>
+<li>52 = Fifty-Two = बावन</li><br>
+<li>53 = Fifty-Three = तिरपन</li><br>
+<li>54 = Fifty-Four = चौवन</li><br>
+<li>55 = Fifty-Five = पचपन</li><br>
+<li>56 = Fifty-Six = छप्पन</li><br>
+<li>57 = Fifty-Seven = सत्तावन</li><br>
+<li>58 = Fifty-Eight = अट्ठावन</li><br>
+<li>59 = Fifty-Nine = उनसठ</li><br>
+<li>60 = Sixty = साठ</li><br>
+
+<li>61 = Sixty-One = इकसठ</li><br>
+<li>62 = Sixty-Two = बासठ</li><br>
+<li>63 = Sixty-Three = तिरसठ</li><br>
+<li>64 = Sixty-Four = चौंसठ</li><br>
+<li>65 = Sixty-Five = पैंसठ</li><br>
+<li>66 = Sixty-Six = छियासठ</li><br>
+<li>67 = Sixty-Seven = सड़सठ</li><br>
+<li>68 = Sixty-Eight = अड़सठ</li><br>
+<li>69 = Sixty-Nine = उनहत्तर</li><br>
+<li>70 = Seventy = सत्तर</li><br>
+
+<li>71 = Seventy-One = इकहत्तर</li><br>
+<li>72 = Seventy-Two = बहत्तर</li><br>
+<li>73 = Seventy-Three = तिहत्तर</li><br>
+<li>74 = Seventy-Four = चौहत्तर</li><br>
+<li>75 = Seventy-Five = पचहत्तर</li><br>
+<li>76 = Seventy-Six = छिहत्तर</li><br>
+<li>77 = Seventy-Seven = सतहत्तर</li><br>
+<li>78 = Seventy-Eight = अठहत्तर</li><br>
+<li>79 = Seventy-Nine = उन्नासी</li><br>
+<li>80 = Eighty = अस्सी</li><br>
+
+<li>81 = Eighty-One = इक्यासी</li><br>
+<li>82 = Eighty-Two = बयासी</li><br>
+<li>83 = Eighty-Three = तिरासी</li><br>
+<li>84 = Eighty-Four = चौरासी</li><br>
+<li>85 = Eighty-Five = पचासी</li><br>
+<li>86 = Eighty-Six = छियासी</li><br>
+<li>87 = Eighty-Seven = सतासी</li><br>
+<li>88 = Eighty-Eight = अठासी</li><br>
+<li>89 = Eighty-Nine = नवासी</li><br>
+<li>90 = Ninety = नब्बे</li><br>
+
+<li>91 = Ninety-One = इक्यानवे</li><br>
+<li>92 = Ninety-Two = बानवे</li><br>
+<li>93 = Ninety-Three = तिरानवे</li><br>
+<li>94 = Ninety-Four = चौरानवे</li><br>
+<li>95 = Ninety-Five = पचानवे</li><br>
+<li>96 = Ninety-Six = छियानवे</li><br>
+<li>97 = Ninety-Seven = सत्तानवे</li><br>
+<li>98 = Ninety-Eight = अट्ठानवे</li><br>
+<li>99 = Ninety-Nine = निन्यानवे</li><br>
+<li>100 = One Hundred = एक सौ</li><br>
+</ol>
+... Continue up to ...
+
+`,
+ 
+ 
+day6: `
+<h2>Speaking Manners</h2>
+<ol>
+
+<li>Good morning! – सुप्रभात!</li><br>
+<li>How are you? – आप कैसे हैं?</li><br>
+<li>I am fine. – मैं ठीक हूँ।</li><br>
+<li>What is your name? – आपका नाम क्या है?</li><br>
+<li>My name is Priyal. – मेरा नाम प्रियाल है</li><br>
+<li>Where are you from? – आप कहाँ से हैं?</li><br>
+<li>I am from India. – मैं भारत से हूँ।</li><br>
+<li>Nice to meet you. – आपसे मिलकर खुशी हुई।</li><br>
+<li>How old are you? – आपकी उम्र क्या है?</li><br>
+<li>I am 20 years old. – मैं 20 साल का/की हूँ</li><br>।
+<li>What are you doing? – आप क्या कर रहे हैं</li><br>?
+<li>I am studying. – मैं पढ़ाई कर रहा/रही हूँ</li><br>।
+<li>I am going to school. – मैं स्कूल जा रहा/ही हूँ।</li><br>
+<li>Please sit down. – कृपया बैठिए।</li><br>
+<li>Please come here. – कृपया यहाँ आइए।</li><br>
+<li>I am hungry. – मुझे भूख लगी है।</li><br>
+<li>I am thirsty. – मुझे प्यास लगी है।</li><br>
+<li>Let’s eat food. – चलो खाना खाते हैं।</li><br>
+<li>The food is tasty. – खाना स्वादिष्ट है।</li><br>
+<li>I like it. – मुझे यह पसंद है।</li><br>
+<li>I don’t understand. – मुझे समझ नहीं आया।</li><br>
+<li>Please repeat it. – कृपया दोहराइए।</li><br>
+<li>Speak slowly. – धीरे बोलिए।</li><br>
+<li>I am learning English. – मैं अंग्रेज़ी सीख रहा/रही हूँ</li><br>
+<li>Help me please. – कृपया मेरी मदद करें।</li><br>
+<li>What time is it? – कितना समय हुआ है?</li><br>
+<li>It is morning. – सुबह है।</li><br>
+<li>It is night. – रात है।</li><br>
+<li>I am tired. – मैं थक गया/गई हूँ।</li><br>
+<li>I want to sleep. – मैं सोना चाहता/चाहती हूँ।</li><br>
+<li>Where are you going? – आप कहाँ जा रहे हैं?</li><br>
+<li>I am going home. – मैं घर जा रहा/रही हूँ।</li><br>
+<li>Come with me. – मेरे साथ आइए।</li><br>
+<li>Be careful. – सावधान रहो।</li><br>
+<li>Take care. – अपना ध्यान रखना।</li><br>
+<li>I am happy. – मैं खुश हूँ।</li><br>
+<li>I am sad. – मैं दुखी हूँ।</li><br>
+<li>Don’t worry. – चिंता मत करो।</li><br>
+<li>Everything is fine. – सब ठीक है।</li><br>
+<li>Good job! – अच्छा काम!</li><br>
+<li>I like music. – मुझे संगीत पसंद है।</li><br>
+<li>I like movies. – मुझे फिल्में पसंद हैं।</li><br>
+<li>What do you like? – आपको क्या पसंद है?</li><br>
+<li>I am busy. – मैं व्यस्त हूँ।</li><br>
+<li>I am free now. – मैं अभी फ्री हूँ।</li><br>
+<li>Call me later. – मुझे बाद में कॉल करना।</li><br>
+<li>See you tomorrow. – कल मिलते हैं।</li><br>
+<li>Have a nice day. – आपका दिन शुभ हो।</li><br>
+<li>I am ready. – मैं तैयार हूँ।</li><br>
+<li>Thank you so much. – बहुत धन्यवाद।</li><br>
+</ol>
+`,
+day7: `
+<h2>exclamation</h2>
+<ol>
+
+An exclamation sentence is a sentence that expresses strong feeling or emotion such as happiness, surprise, anger, excitement, or sadness.
+
+It usually ends with an exclamation mark (!).
+
+<h2>Structure:</h2>
+What + a/an + adjective + noun + subject + verb!
+
+or simply:
+A strong emotional statement + !
+
+<h2>Examples:</h2>
+  <ol>
+<li>What a beautiful day! — कितना सुंदर दिन है!</li><br>
+
+<li>How amazing this place is! — यह जगह कितनी अद्भुत है!</li><br>
+
+<li>What a big surprise! — क्या बड़ा आश्चर्य है!</li><br>
+
+<li>How fast he runs! — वह कितना तेज़ दौड़ता है!</li><br>
+
+<li>What a lovely flower! — क्या सुंदर फूल है!</li><br>
+
+<li>How sweet this song is! — यह गाना कितना मधुर है!</li><br>
+
+<li>What a terrible accident! — क्या भयानक दुर्घटना है!</li><br>
+
+<li>How intelligent she is! — वह कितनी बुद्धिमान है!</li><br>
+
+<li>What a delicious food! — क्या स्वादिष्ट खाना है!</li><br>
+
+<li>How cold it is today! — आज कितना ठंडा है!</li><br>
+
+<li>What a wonderful idea! — क्या शानदार विचार है!</li><br>
+
+<li>How tall this building is! — यह इमारत कितनी ऊँची है!</li><br>
+
+<li>What a cute baby! — क्या प्यारा बच्चा है!</li><br>
+
+<li>How beautiful she sings! — वह कितनी सुंदर गाती है!</li><br>
+
+<li>What a hard exam! — क्या कठिन परीक्षा है!</li><br>
+
+<li>How bright the sun is! — सूरज कितना चमकीला है!</li><br>
+
+<li>What a sad story! — क्या दुखद कहानी है!</li><br>
+
+<li>How lucky you are! — तुम कितने भाग्यशाली हो!</li><br>
+
+<li>What a great achievement! — क्या बड़ी उपलब्धि है!</li><br>
+
+<li>How funny this joke is! — यह मजाक कितना मजेदार है!</li><br>
+ </ol>
+  `,
+day8: `
+<h2>grammar</h2>
+
+<h2>Here is Basic English Grammar (Hindi + English) in a simple way:</h2>
+<br>
+<h3>1. Parts of Speech (शब्दों के प्रकार)</h3><br>
+1. Noun (संज्ञा)<br>
+Name of person, place, thing<br>
+
+Ram, Delhi, book, dog<br>
+
+राम एक अच्छा लड़का है।<br>
+
+2. Pronoun (सर्वनाम)<br>
+Words used instead of noun<br>
+
+he, she, it, they<br>
+
+He is my friend. (वह मेरा दोस्त है)<br>
+
+3. Verb (क्रिया)<br>
+Action words<br>
+
+eat, run, play, go<br>
+
+I play cricket. (मैं क्रिकेट खेलता हूँ)<br>
+
+4. Adjective (विशेषण)<br>
+Describes noun<br>
+
+big, small, beautiful<br>
+
+She is a beautiful girl.<br>
+
+5. Adverb (क्रिया विशेषण)<br>
+Describes verb<br>
+
+quickly, slowly<br>
+
+He runs quickly.<br>
+
+2. Sentence (वाक्य)<br>
+Types of Sentence:<br>
+1. Assertive (Simple statement)<br>
+I am a student.<br>
+
+मैं छात्र हूँ।<br>
+
+2. Interrogative (Question)<br>
+What is your name?<br>
+
+आपका नाम क्या है?<br>
+
+3. Imperative (Order/Request)<br>
+Please sit down.<br>
+
+कृपया बैठ जाइए।<br>
+
+4. Exclamatory (Emotion)<br>
+What a beautiful day!<br>
+
+क्या सुंदर दिन है!<br>
+`,
+  
+day9: `
+  <h2>uses of have verb</h2>
+ <ol>
+<h3> 
+<li>🗣️ HAS / HAVE / HAD – Speaking Practice (Hindi + English)</li> </h3>
+ <br>
+<h3><li>⭐ PART 1: Fill & Speak (Present – HAS / HAVE)</li></h3>
+ <br>
+👉 Sentence ko Hindi + English dono me bolo<br>
+</ol>
+ <ul>
+<li>I ___ a pen.</li><br>
+➡️ I have a pen. (मेरे पास एक पेन है)<br>
+
+<li>She ___ a doll.</li><br>
+➡️ She has a doll. (उसके पास एक गुड़िया है)<br>
+
+<li>He ___ a car.</li><br>
+➡️ He has a car. (उसके पास एक कार है)<br>
+
+<li>We ___ a house.</li><br>
+➡️ We have a house. (हमारे पास एक घर है)<br>
+
+<li>They ___ books.</li><br>
+➡️ They have books. (उनके पास किताबें हैं)<br>
+ </ul>
+<h3>⭐ PART 2: Negative Practice (ना वाला वाक्य)</h3>
+ <br>
+👉 Speak aloud<br>
+
+She has a phone.<br>
+➡️ She does not have a phone.<br>
+(उसके पास फोन नहीं है)<br>
+
+I have a bag.<br>
+➡️ I do not have a bag.<br>
+(मेरे पास बैग नहीं है)<br>
+
+They have a car.<br>
+➡️ They do not have a car.<br>
+(उनके पास कार नहीं है)<br>
+
+He has time.<br>
+➡️ He does not have time.<br>
+(उसके पास समय नहीं है)<br>
+
+<h3>⭐ PART 3: Question Practice (प्रश्न बनाओ)</h3>
+ <br>
+👉 Speak & answer<br>
+
+Do you have a pen?<br>
+➡️ Yes, I have a pen. / No, I do not have a pen.<br>
+(क्या आपके पास पेन है?)<br>
+
+Does she have a bag?<br>
+➡️ Yes, she has a bag. / No, she does not have a bag.<br>
+(क्या उसके पास बैग है?)<br>
+
+Do they have a car?<br>
+➡️ Yes, they have a car.<br>
+(क्या उनके पास कार है?)<br>
+
+<h3>⭐ PART 4: HAD (Past – बीता हुआ समय)</h3>
+ <br>
+I had a toy.<br>
+➡️ मेरे पास पहले एक खिलौना था<br>
+
+She had a fever yesterday.<br>
+➡️ उसे कल बुखार था<br>
+
+They had a party last night.<br>
+➡️ उन्होंने कल पार्टी की थी<br>
+
+We had lunch at 2 PM.<br>
+➡️ हमने 2 बजे खाना खाया था<br>
+
+He had a bike last year.<br>
+➡️ उसके पास पिछले साल बाइक थी<br>
+
+<h3> 🔥 PART 5: Speaking Challenge (बोलने की प्रैक्टिस) </h3>
+ <br>
+👉 बिना देखे बोलो:<br>
+
+I have a mobile phone. (मेरे पास मोबाइल है)<br>
+
+She has a red dress. (उसके पास लाल ड्रेस है)<br>
+
+They had a picnic. (उन्होंने पिकनिक की थी)<br>
+
+We have a big house. (हमारे पास बड़ा घर है)<br>
+
+He had a headache yesterday. (उसे कल सिर दर्द था)<br>
+ `,
+ 
+day10: `
+ <h1>modal verd</h1><br>
+<h2> 1. Can (सकना) </h2><br>
+Use: ability / permission<br>
+
+I can swim. → मैं तैर सकता/सकती हूँ।<br>
+
+She can speak English. → वह अंग्रेज़ी बोल सकती है।<br>
+
+<h2>2. Could (सकता था / सकता था – past ability / polite request)</h2><br>
+I could run fast when I was young. → जब मैं छोटा था, मैं तेज दौड़ सकता था।<br>
+
+Could you help me? → क्या आप मेरी मदद कर सकते हैं?<br>
+
+<h2>3. May (सकता है / अनुमति)</h2><br>
+You may go now. → आप अब जा सकते हैं।<br>
+
+It may rain today. → आज बारिश हो सकती है।<br>
+
+<h2>4. Might (शायद / कम संभावना)</h2><br>
+He might come today. → वह आज शायद आए।<br>
+
+It might be true. → यह सच हो सकता है।<br>
+
+<h2>5. Must (जरूर / मजबूरी)</h2><br>
+You must study. → तुम्हें पढ़ना चाहिए/जरूरी है पढ़ना।<br>
+
+We must follow rules. → हमें नियमों का पालन करना चाहिए।<br>
+
+<h2>6. Should (चाहिए – सलाह)</h2><br>
+You should drink water. → तुम्हें पानी पीना चाहिए।<br>
+
+She should sleep early. → उसे जल्दी सोना चाहिए।<br>
+
+<h2>7. Will (भविष्य)</h2><br>
+I will go tomorrow. → मैं कल जाऊँगा।<br>
+
+They will win the match. → वे मैच जीतेंगे।<br>
+
+<h2>8. Would (पोलाइट / आदत / कल्पना)</h2><br>
+I would like tea. → मुझे चाय चाहिए।<br>
+
+Would you come with me? → क्या आप मेरे साथ आएंगे?<br>
+ `,
+ day11: `
+ <h1>tenses</h1><br>
+
+<h2>Tenses (काल) – English Grammar (Hindi + English)</h2><br>
+
+Tense बताता है कि कोई काम (action) कब हुआ – Past, Present या Future.<br>
+
+<h2>1. Present Tense (वर्तमान काल)</h2><br>
+👉 जो काम अभी हो रहा है<br>
+
+<h2>Examples:</h2><br>
+I eat food. (मैं खाना खाता हूँ)<br>
+
+She is reading. (वह पढ़ रही है)<br>
+
+They play football. (वे फुटबॉल खेलते हैं)<br>
+
+<h2>Types:</h2><br>
+Simple Present: I play.<br>
+
+Present Continuous: I am playing.<br>
+
+Present Perfect: I have played.<br>
+
+<h2>2. Past Tense (भूतकाल)</h2><br>
+👉 जो काम पहले हो चुका है<br>
+
+<h2>Examples:</h2><br>
+I ate food. (मैंने खाना खाया)<br>
+
+She was reading. (वह पढ़ रही थी)<br>
+
+They played football. (उन्होंने खेला)<br>
+
+<h2>Types:</h2><br>
+Simple Past: I played.<br>
+
+Past Continuous: I was playing.<br>
+
+Past Perfect: I had played.<br>
+
+<h2>3. Future Tense (भविष्य काल)</h2><br>
+👉 जो काम आगे होगा<br>
+
+<h2>Examples:</h2><br>
+I will eat food. (मैं खाना खाऊंगा)<br>
+
+She will read. (वह पढ़ेगी)<br>
+
+They will play football. (वे खेलेंगे)<br>
+
+<h2>Types:</h2><br>
+Simple Future: I will play.<br>
+
+Future Continuous: I will be playing.<br>
+
+Future Perfect: I will have played.<br>
+
+<h2>आसान याद रखने का तरीका:</h2><br>
+Present = Now (अभी)<br>
+
+Past = Before (पहले)<br>
+
+Future = After (बाद में)<br>
+      `,
+ day12: `
+ <h2>active and passive voice</h2>
+ 
+<h3>1. Active Voice (कर्तृवाच्य)</h3><br>
+
+जब Subject (कर्ता) काम करता है, तो वाक्य Active Voice होता है।<br>
+
+<h3>Structure:</h3>
+Subject + Verb + Object
+
+<h3>Examples:</h3>
+<ol>
+<li>Ram writes a letter.</li><br>
+राम एक पत्र लिखता है।<br>
+<li>She sings a song.</li><br>
+वह एक गीत गाती है।<br>
+<li>I eat an apple.</li><br>
+मैं एक सेब खाता/खाती हूँ।<br>
+<li>They play cricket.</li><br>
+वे क्रिकेट खेलते हैं।<br>
+<li>The teacher teaches English.</li><br>
+शिक्षक अंग्रेजी पढ़ाते हैं।<br>
+ </ol>
+<h3>2. Passive Voice (कर्मवाच्य)</h3><br>
+
+जब Object पर काम होता है, तो वाक्य Passive Voice होता है।<br>
+
+<h3>Structure:</h3><br>
+Object + Helping Verb + V3 + by + Subject<br>
+
+<h3>Examples:</h3><br>
+<ol>
+<li>A letter is written by Ram.</li><br>
+एक पत्र राम द्वारा लिखा जाता है।<br>
+<li>A song is sung by her.</li><br>
+एक गीत उसके द्वारा गाया जाता है।<br>
+<li>An apple is eaten by me.</li><br>
+एक सेब मेरे द्वारा खाया जाता है।<br>
+<li>Cricket is played by them.</li><br>
+क्रिकेट उनके द्वारा खेला जाता है।<br>
+<li>English is taught by the teacher.</li><br>
+अंग्रेजी शिक्षक द्वारा पढ़ाई जाती है।<br>
+ </ol>
+<h3>10 Active → Passive Examples</h3><br>
+ <ol>
+<li>Active Voice	Passive Voice</li><br>
+<li>I write a letter.	A letter is written by me.</li><br>
+<li>She reads a book.	A book is read by her.</li><br>
+<li>He cleans the room.	The room is cleaned by him.</li><br>
+<li>They watch a movie.	A movie is watched by them.</li><br>
+<li>We help the poor.	The poor are helped by us.</li><br>
+<li>Ram opens the door.	The door is opened by Ram.</li><br>
+<li>Sita cooks food.	Food is cooked by Sita.</li><br>
+<li>The boy kicks the ball.	The ball is kicked by the boy.</li><br>
+<li>The teacher praises me.	I am praised by the teacher.</li><br>
+<li>The police catch the thief.	The thief is caught by the police.</li><br>
+ </ol>
+<h3>पहचान (Identification)</h3><br>
+Active Voice: Subject काम करता है।<br>
+Passive Voice: Object पर काम होता है।<br>
+
+<h3>Example:</h3><br>
+
+Active: The boy eats a mango.<br>
+लड़का आम खाता है।<br>
+Passive: A mango is eaten by the boy.<br>
+आम लड़के द्वारा खाया जाता है।<br>
+ `,
+  day13: `
+ <h2>direct and indirect</h2><br>
+
+<h3>1. Direct Speech (प्रत्यक्ष कथन)</h3><br>
+किसी व्यक्ति के बोले गए शब्दों को जैसा का तैसा लिखना Direct Speech कहलाता है।<br>
+
+<h3>Example:</h3><br>
+
+Ram said, "I am happy."<br>
+
+राम ने कहा, "मैं खुश हूँ।"<br>
+
+<h3>2. Indirect Speech (अप्रत्यक्ष कथन)</h3><br>
+किसी के शब्दों को अपने शब्दों में बताना Indirect Speech कहलाता है।<br>
+
+<h3>Example:</h3><br>
+
+Ram said that he was happy.<br>
+
+राम ने कहा कि वह खुश था।<br>
+
+<h3>10 Examples (Direct → Indirect)</h3><br>
+ <ol>
+<li>He said, "I am busy."</li><br>
+→ He said that he was busy.<br>
+→ उसने कहा कि वह व्यस्त था।<br>
+
+<li>She said, "I like tea."</li><br>
+→ She said that she liked tea.<br>
+→ उसने कहा कि उसे चाय पसंद थी।<br>
+
+<li>Ram said, "I play cricket."</li><br>
+→ Ram said that he played cricket.<br>
+→ राम ने कहा कि वह क्रिकेट खेलता है।<br>
+
+<li>He said, "I can swim."</li><br>
+→ He said that he could swim.<br>
+→ उसने कहा कि वह तैर सकता था।<br>
+
+<li>She said, "I will come tomorrow."</li><br>
+→ She said that she would come the next day.<br>
+→ उसने कहा कि वह अगले दिन आएगी।<br>
+
+<li>Mohan said, "I have finished my work."</li><br>
+→ Mohan said that he had finished his work.<br>
+→ मोहन ने कहा कि उसने अपना काम पूरा कर लिया था।<br>
+
+<li>He said, "I am reading a book."</li><br>
+→ He said that he was reading a book.<br>
+→ उसने कहा कि वह किताब पढ़ रहा था।<br>
+
+<li>She said, "I went to school."</li><br>
+→ She said that she had gone to school.<br>
+→ उसने कहा कि वह स्कूल गई थी।<br>
+
+<li>Father said, "Work hard."</li><br>
+→ Father advised me to work hard.<br>
+→ पिता ने मुझे मेहनत करने की सलाह दी।<br>
+
+<li>He said, "Do not run."</li><br>
+→ He advised me not to run.<br>
+→ उसने मुझे न दौड़ने की सलाह दी।<br>
+</ol>
+<h3>Important Rule</h3><br>
+ <ol>
+Direct=	Indirect<br>
+<li>am/is	=was</li><br>
+<li>are	=were</li><br>
+<li>have/has	=had</li><br>
+<li>will=	would</li><br>
+<li>can	=could</li><br>
+<li>today	that= day</li><br>
+<li>tomorrow	the =next day</li><br>
+<li>yesterday	the =previous day</li><br>
+ `,
+ day14: `
+ <h2>daily routine</h2>
+ <ol>
+<li>मैं सुबह जल्दी उठता/उठती हूँ। → I wake up early in the morning.</li><br>
+
+<li>मैं बिस्तर से उठता/उठती हूँ। → I get out of bed.</li><br>
+
+<li>मैं अपने दाँत साफ करता/करती हूँ। → I brush my teeth.</li><br>
+
+<li>मैं अपना चेहरा धोता/धोती हूँ। → I wash my face.</li><br>
+
+<li>मैं नहाता/नहाती हूँ। → I take a bath.</li><br>
+
+<li>मैं कपड़े पहनता/पहनती हूँ। → I get dressed.</li><br>
+
+<li>मैं नाश्ता करता/करती हूँ। → I have breakfast.</li><br>
+
+<li>मैं चाय पीता/पीती हूँ। → I drink tea.</li><br>
+
+<li>मैं स्कूल/ऑफिस जाता/जाती हूँ। → I go to school/office.</li><br>
+
+<li>मैं पढ़ाई करता/करती हूँ। → I study.</li><br>
+
+<li>मैं काम करता/करती हूँ। → I work.</li><br>
+
+<li>मैं दोपहर का भोजन करता/करती हूँ। → I have lunch.</li><br>
+
+<li>मैं दोस्तों से बात करता/करती हूँ। → I talk to my friends.</li><br>
+
+<li>मैं शाम को टहलने जाता/जाती हूँ। → I go for a walk in the evening.</li><br>
+
+<li>मैं घर वापस आता/आती हूँ। → I come back home.</li><br>
+
+<li>मैं रात का खाना खाता/खाती हूँ। → I have dinner.</li><br>
+
+<li>मैं टीवी देखता/देखती हूँ। → I watch TV.</li><br>
+
+<li>मैं किताब पढ़ता/पढ़ती हूँ। → I read a book.</li><br>
+
+<li>मैं सोने की तैयारी करता/करती हूँ। → I get ready for bed.</li><br>
+
+<li>मैं रात को सो जाता/जाती हूँ। → I go to sleep at night.</li><br>
+ </ol>
+ `,
+ day15: `
+ <h2>meeting and parting</h2><br>
+ <ol>
+<h3>Meeting (मिलते समय)</h3><br>
+<li>नमस्ते। → Hello.<br></li><br>
+
+<li>सुप्रभात। → Good morning.<br></li><br>
+
+<li>शुभ दोपहर। → Good afternoon.<br></li><br>
+
+<li>शुभ संध्या। → Good evening.<br></li><br>
+
+<li>आप कैसे हैं? → How are you?<br></li><br>
+
+<li>मैं ठीक हूँ। → I am fine.<br></li><br>
+
+<li>आपसे मिलकर खुशी हुई। → Nice to meet you.<br></li>
+
+<li>बहुत दिनों बाद मिले। → Long time no see.<br></li>
+
+<li>आपका स्वागत है। → Welcome.<br></li>
+
+<li>आज आपका दिन कैसा रहा? → How was your day<br></li>
+</ol>
+<h3>Parting (विदा लेते समय)</h3><br>
+ <ol>
+<li>अलविदा। → Goodbye.<br></li>
+
+<li>फिर मिलेंगे। → See you again.<br></li>
+
+<li>जल्द मिलते हैं। → See you soon.<br></li>
+
+<li>अपना ख्याल रखना। → Take care.<br></li>
+
+<li>शुभ रात्रि। → Good night.<br></li>
+
+<li>आपका दिन शुभ हो। → Have a nice day.<br></li>
+
+<li>सुरक्षित घर पहुँचिए। → Get home safely.<br></li>
+
+<li>कल मिलते हैं। → See you tomorrow.<br></li>
+
+<li>मुझे अब जाना होगा। → I have to go now.<br></li>
+
+<li>आपसे मिलकर अच्छा लगा। → It was nice meeting you.<br></li>
+ </ol>
+ `,
+ day16: `
+ <h2>congratulations and good wishes</h2><br>
+ <ol>
+<li>बधाई हो! — Congratulations!</li><br>
+
+<li>आपको बहुत-बहुत बधाई। — Many congratulations to you.</li><br>
+
+<li>आपकी सफलता पर बधाई। — Congratulations on your success.</li><br>
+
+<li>जन्मदिन की शुभकामनाएँ। — Happy Birthday.</li><br>
+
+<li>विवाह की हार्दिक शुभकामनाएँ। — Best wishes on your wedding.</li><br>
+
+<li>नए वर्ष की शुभकामनाएँ। — Happy New Year.</li><br>
+
+<li>आपकी सभी इच्छाएँ पूरी हों। — May all your wishes come true.</li><br>
+
+<li>भगवान आपको सफलता दे। — May God bless you with success.</li><br>
+
+<li>आपका भविष्य उज्ज्वल हो। — May your future be bright.</li><br>
+
+<li>आपको ढेर सारी खुशियाँ मिलें। — May you get lots of happiness.</li><br>
+
+<li>परीक्षा के लिए शुभकामनाएँ। — Best of luck for your exam.</li><br>
+
+<li>आपकी यात्रा मंगलमय हो। — Have a safe journey.</li><br>
+
+<li>जल्द स्वस्थ हो जाइए। — Get well soon.</li><br>
+
+<li>आपको सफलता मिले। — Wish you success.</li><br>
+
+<li>आपके जीवन में खुशियाँ बनी रहें। — May happiness always stay in your life.</li><br>
+
+<li>ईश्वर आपका भला करे। — God bless you.</li><br>
+
+<li>आपके नए काम के लिए शुभकामनाएँ। — Best wishes for your new job/work.</li><br>
+
+<li>आपको ढेर सारी शुभकामनाएँ। — Best wishes to you.</li><br>
+
+<li>आपकी तरक्की होती रहे। — May you keep progressing.</li><br>
+
+<li>शुभकामनाएँ और बधाइयाँ। — Congratulations and best wishes.</li><br>
+ </ol>
+ `,
+ day17: `
+ <h2>arrival of a guest</h2><br>
+<ol>
+<li>Arrival of a guest </li><br>
+
+<li>Arrival of a Guest (मेहमान का आगमन) – Hindi & English Sentences</li><br>
+
+<li>Welcome to our home. — हमारे घर में आपका स्वागत है।</li><br>
+
+<li>We are glad to see you. — आपको देखकर हमें खुशी हुई।</li><br>
+
+<li>Please come in. — कृपया अंदर आइए।</li><br>
+
+<li>Have a seat, please. — कृपया बैठिए।</li><br>
+
+<li>How was your journey? — आपकी यात्रा कैसी रही?</li><br>
+
+<li>Did you face any trouble on the way? — क्या रास्ते में कोई परेशानी हुई?</li><br>
+
+<li>Let me take your bag. — मुझे आपका बैग लेने दीजिए।</li><br>
+
+<li>Would you like some water? — क्या आप पानी लेना चाहेंगे?</li><br>
+
+<li>Please make yourself comfortable. — कृपया आराम से बैठिए।</li><br>
+
+<li>We have been waiting for you. — हम आपका इंतजार कर रहे थे।</li><br>
+
+<li>It's nice to have you here. — आपका यहाँ आना अच्छा लगा।</li><br>
+
+<li>Would you like tea or coffee? — आप चाय या कॉफी क्या लेंगे?</li>
+
+<li>Thank you for coming. — आने के लिए धन्यवाद।</li><br>
+
+<li>We hope you enjoy your stay. — हमें आशा है कि आपका यहाँ रहना अच्छा लगेगा।</li><br>
+
+<li>Feel free to ask for anything. — किसी भी चीज़ की जरूरत हो तो बेझिझक बताइए।</li><br>
+</ol>
+<h3>Short Conversation</h3><br>
+<ol>
+<li>Host: Welcome! Please come in.</li><br>
+मेज़बान: स्वागत है! कृपया अंदर आइए।<br>
+
+<li>Guest: Thank you.</li><br>
+मेहमान: धन्यवाद।<br>
+
+<li>Host: How was your journey?</li><br>
+मेज़बान: आपकी यात्रा कैसी रही?<br>
+
+<li>Guest: It was good.</li><br>
+मेहमान: अच्छी रही।<br>
+
+<li>Host: Please have a seat and take some tea.</li><br>
+मेज़बान: कृपया बैठिए और चाय लीजिए।<br>
+</ol>
+ `,
+ day18: `
+<h2>When you are at home</h2>
+ <ol>
+<li>मैं घर पर हूँ। — I am at home.</li><br>
+
+<li>दरवाज़ा बंद कर दो। — Close the door.</li><br>
+
+<li>दरवाज़ा खोल दो। — Open the door.</li><br>
+
+<li>लाइट जला दो। — Turn on the light.</li><br>
+
+<li>लाइट बंद कर दो। — Turn off the light.</li><br>
+
+<li>पंखा चला दो। — Turn on the fan.</li><br>
+
+<li>पंखा बंद कर दो। — Turn off the fan.</li><br>
+
+<li>खाना तैयार है। — The food is ready.</li><br>
+
+<li>मैं खाना खा रहा/रही हूँ। — I am eating food.</li><br>
+
+<li>मुझे पानी दो। — Give me some water.</li><br>
+
+<li>मैं टीवी देख रहा/रही हूँ। — I am watching TV.</li><br>
+
+<li>अपना कमरा साफ करो। — Clean your room.</li><br>
+
+<li>मैं पढ़ाई कर रहा/रही हूँ। — I am studying.</li><br>
+
+<li>मुझे भूख लगी है। — I am hungry.</li><br>
+
+<li>मुझे प्यास लगी है। — I am thirsty.</li><br>
+
+<li>जल्दी उठो। — Wake up early.</li><br>
+
+<li>जल्दी तैयार हो जाओ। — Get ready quickly.</li><br>
+
+<li>अपना बिस्तर ठीक करो। — Make your bed.</li><br>
+
+<li>मैं आराम कर रहा/रही हूँ। — I am resting.</li><br>
+
+<li>मुझे थोड़ी देर सोना है। — I want to sleep for a while.</li><br>
+
+<li>घर में कौन है? — Who is at home?</li><br>
+
+<li>कृपया बैठ जाइए। — Please have a seat.</li><br>
+
+<li>मैं रसोई में हूँ। — I am in the kitchen.</li><br>
+
+<li>चाय बना दो। — Make some tea.</li><br>
+
+<li>घर साफ-सुथरा रखो। — Keep the house clean.</li><br>
+
+<li>मैं कपड़े धो रहा/रही हूँ। — I am washing clothes.</li><br>
+
+<li>कपड़े सुखा दो। — Dry the clothes.</li><br>
+
+<li>मुझे मदद चाहिए। — I need help.</li><br>
+
+<li>क्या सब ठीक है? — Is everything okay?</li><br>
+
+<li>शुभ रात्रि। — Good night.</li><br>
+ </ol>
+ `,
+ day19: `
+<h2>Weather</h2>
+<ol>
+<li>Weather (मौसम) – Hindi to English Sentences</li><br>
+
+<li>आज मौसम अच्छा है। — The weather is nice today.</li><br>
+
+<li>आज बहुत गर्मी है। — It is very hot today.</li><br>
+
+<li>आज बहुत ठंड है। — It is very cold today.</li><br>
+
+<li>बाहर बारिश हो रही है। — It is raining outside.</li><br>
+
+<li>मौसम सुहावना है। — The weather is pleasant.</li><br>
+
+<li>आसमान साफ है। — The sky is clear.</li><br>
+
+<li>बादल छाए हुए हैं। — It is cloudy.</li><br>
+
+<li>तेज हवा चल रही है। — A strong wind is blowing.</li><br>
+
+<li>बारिश होने वाली है। — It is going to rain.</li><br>
+
+<li>आज धूप निकली हुई है। — It is sunny today.</li><br>
+
+<li>मौसम अचानक बदल गया। — The weather changed suddenly.</li><br>
+
+<li>आज उमस है। — It is humid today.</li><br>
+
+<li>कल मौसम कैसा रहेगा? — How will the weather be tomorrow?</li><br>
+
+<li>बाहर कोहरा है। — It is foggy outside.</li><br>
+
+<li>मौसम बहुत खराब है। — The weather is very bad.</li><br>
+ </ol>
+ `,
+ day20: `
+ <h2>teacher and student conversation</h2><br>
+ <ul>
+ <li>Teacher: Good morning, students.</li><br>
+शिक्षक: सुप्रभात, विद्यार्थियों।<br>
+
+<li>Student: Good morning, teacher.</li><br>
+विद्यार्थी: सुप्रभात, शिक्षक।<br>
+
+<li>Teacher: How are you today?</li><br>
+शिक्षक: आज आप कैसे हैं?<br>
+
+<li>Student: I am fine, thank you.</li><br>
+विद्यार्थी: मैं ठीक हूँ, धन्यवाद।<br>
+
+<li>Teacher: Did you complete your homework?</li><br>
+शिक्षक: क्या आपने अपना गृहकार्य पूरा किया?<br>
+
+<li>Student: Yes, I completed my homework.</li><br>
+विद्यार्थी: जी हाँ, मैंने अपना गृहकार्य पूरा कर लिया।<br>
+
+<li>Teacher: Very good. Please show me your notebook.</li><br>
+शिक्षक: बहुत अच्छा। कृपया अपनी कॉपी दिखाइए।<br>
+
+<li>Student: Here is my notebook, teacher.</li><br>
+विद्यार्थी: यह मेरी कॉपी है, शिक्षक।<br>
+
+<li>Teacher: What is your favorite subject?</li><br>
+शिक्षक: आपका पसंदीदा विषय कौन-सा है?<br>
+
+<li>Student: My favorite subject is English.</li><br>
+विद्यार्थी: मेरा पसंदीदा विषय अंग्रेज़ी है।<br>
+
+<li>Teacher: Why do you like English?</li><br>
+शिक्षक: आपको अंग्रेज़ी क्यों पसंद है?<br>
+
+<li>Student: Because it helps me communicate with people.</li><br>
+विद्यार्थी: क्योंकि यह मुझे लोगों से बातचीत करने में मदद करती है।<br>
+
+<li>Teacher: Excellent! Keep practicing every day.</li><br>
+शिक्षक: बहुत बढ़िया! हर दिन अभ्यास करते रहिए।<br>
+
+<li>Student: Thank you, teacher.</li><br>
+विद्यार्थी: धन्यवाद, शिक्षक।<br>
+ </ul>
+ `,
+ day21: `
+ <h2>mother and daughter conversation</h2>
+ <ul>
+ <li>Mother: Good morning, dear. Wake up.</li><br>
+माँ: सुप्रभात बेटा। उठ जाओ।<br>
+
+<li>Daughter: Good morning, Mom.</li><br>
+बेटी: सुप्रभात माँ।<br>
+
+<li>Mother: Did you sleep well?</li><br>
+माँ: क्या तुम्हारी नींद अच्छी हुई?<br>
+
+<li>Daughter: Yes, I slept well.</li><br>
+बेटी: हाँ, मेरी नींद अच्छी हुई।<br>
+
+<li>Mother: Brush your teeth and get ready.</li><br>
+माँ: अपने दाँत साफ करो और तैयार हो जाओ।<br>
+
+<li>Daughter: Okay, Mom.</li><br>
+बेटी: ठीक है, माँ।<br>
+
+<li>Mother: What would you like for breakfast?</li><br>
+माँ: तुम नाश्ते में क्या खाना चाहोगी?<br>
+
+<li>Daughter: I would like some milk and bread.</li><br>
+बेटी: मुझे दूध और ब्रेड चाहिए।<br>
+
+<li>Mother: Finish your breakfast quickly.</li><br>
+माँ: अपना नाश्ता जल्दी खत्म करो।<br>
+
+<li>Daughter: I am eating, Mom.</li><br>
+बेटी: मैं खा रही हूँ, माँ।<br>
+
+<li>Mother: Have you packed your school bag?</li><br>
+माँ: क्या तुमने अपना स्कूल बैग पैक कर लिया है?<br>
+
+<li>Daughter: Yes, everything is ready.</li><br>
+बेटी: हाँ, सब कुछ तैयार है।<br>
+
+<li>Mother: Study well and take care of yourself.</li><br>
+माँ: अच्छी तरह पढ़ाई करना और अपना ध्यान रखना।<br>
+
+<li>Daughter: Thank you, Mom. Bye!</li><br>
+बेटी: धन्यवाद माँ। अलविदा!<br>
+
+<li>Mother: Bye, dear. Have a nice day.</li><br>
+माँ: अलविदा बेटा। तुम्हारा दिन शुभ हो।<br>
+ </ul>
+ `,
+ day22: `
+ <h2>a shopkeeper and a customer conversation</h2><br>
+ <ul>
+ <li>Shopkeeper: Welcome, sir/madam. How can I help you?</li><br>
+दुकानदार: स्वागत है, सर/मैडम। मैं आपकी क्या सहायता कर सकता हूँ?<br>
+
+<li>Customer: I want to buy a shirt.</li><br>
+ग्राहक: मुझे एक शर्ट खरीदनी है।<br>
+
+<li>Shopkeeper: What size do you need?</li><br>
+दुकानदार: आपको कौन-सा साइज चाहिए?<br>
+
+<li>Customer: I need a medium size.</li><br>
+ग्राहक: मुझे मीडियम साइज चाहिए।<br>
+
+<li>Shopkeeper: Here are some good options.</li><br>
+दुकानदार: यहाँ कुछ अच्छे विकल्प हैं।<br>
+
+<li>Customer: How much does this shirt cost?</li><br>
+ग्राहक: इस शर्ट की कीमत क्या है?<br>
+
+<li>Shopkeeper: It costs ₹800.</li><br>
+दुकानदार: इसकी कीमत ₹800 है।<br>
+
+<li>Customer: Can you give me a discount?</li><br>
+ग्राहक: क्या आप मुझे कुछ छूट दे सकते हैं?<br>
+
+<li>Shopkeeper: Yes, I can give you a 10% discount.</li><br>
+दुकानदार: जी हाँ, मैं आपको 10% की छूट दे सकता हूँ।<br>
+
+<li>Customer: That's good. I'll take it.</li><br>
+ग्राहक: यह अच्छा है। मैं इसे ले लूँगा/लूँगी।<br>
+
+<li>Shopkeeper: Would you like anything else?</li><br>
+दुकानदार: क्या आपको और कुछ चाहिए?<br>
+
+<li>Customer: No, thank you.</li><br>
+ग्राहक: नहीं, धन्यवाद।<br>
+
+<li>Shopkeeper: Thank you for shopping with us.</li><br>
+दुकानदार: हमारे यहाँ खरीदारी करने के लिए धन्यवाद।<br>
+
+<li>Customer: You're welcome. Goodbye.</li><br>
+ग्राहक: आपका स्वागत है। अलविदा।<br>
+ </ul>
+ `,
+ day23: `
+ <h2>permission,affection,annoyance and negation</h2><br>
+ <ol>
+<h3>Permission (अनुमति)</h3><br>
+<li>May I come in? — क्या मैं अंदर आ सकता/सकती हूँ?</li><br>
+<li>Can I use your phone? — क्या मैं आपका फोन इस्तेमाल कर सकता/सकती हूँ?</li><br>
+<li>May I sit here? — क्या मैं यहाँ बैठ सकता/सकती हूँ?</li><br>
+<li>You may leave now. — आप अब जा सकते हैं।</li><br>
+<li>Can I ask a question? — क्या मैं एक प्रश्न पूछ सकता/सकती हूँ?</li><br>
+ </ol>
+ <ol>
+<h3>Affection (स्नेह / प्यार)</h3><br>
+<li>I love you. — मैं तुमसे प्यार करता/करती हूँ।</li><br>
+<li>I care about you. — मुझे तुम्हारी परवाह है।</li><br>
+<li>You are very special to me. — तुम मेरे लिए बहुत खास हो।</li><br>
+<li>I miss you. — मुझे तुम्हारी याद आती है।</li><br>
+<li>Take care of yourself. — अपना ख्याल रखना।</li><br>
+ </ol>
+ <ol>
+<h3>Annoyance (झुंझलाहट / परेशानी)</h3>
+<li>This noise is annoying. — यह शोर परेशान कर रहा है।</li><br>
+<li>Please stop talking. — कृपया बात करना बंद करें।</li><br>
+<li>You are disturbing me. — आप मुझे परेशान कर रहे हैं।</li><br>
+<li>I'm tired of waiting. — मैं इंतज़ार करते-करते थक गया/गई हूँ।</li><br>
+<li>Don't do that again. — ऐसा दोबारा मत करना।</li><br>
+ </ol>
+ <ol>
+<h3>Negation (नकारात्मक वाक्य)</h3>
+<li>I do not know. — मैं नहीं जानता/जानती हूँ।</li><br>
+<li>She is not at home. — वह घर पर नहीं है।</li><br>
+<li>They are not ready. — वे तैयार नहीं हैं।</li><br>
+<li>He does not play cricket. — वह क्रिकेट नहीं खेलता।</li><br>
+<li>We cannot go there. — हम वहाँ नहीं जा सकते।</li><br>
+ </ol>
+ `,
+ day24: `
+ <h2>at lunch and at dinner</h2><br>
+ <ol>
+ <h3>At Lunch (दोपहर के भोजन के समय)</h3><br>
+<li>Let's have lunch. — चलो दोपहर का भोजन करते हैं।</li><br>
+<li>What would you like to eat? — आप क्या खाना पसंद करेंगे?</li><br>
+<li>The food looks delicious. — खाना स्वादिष्ट लग रहा है।</li><br>
+<li>Please pass me the rice. — कृपया मुझे चावल दीजिए।</li><br>
+<li>Would you like some water? — क्या आप थोड़ा पानी लेंगे?</li><br>
+<li>I am very hungry. — मुझे बहुत भूख लगी है।</li><br>
+<li>Eat slowly. — धीरे-धीरे खाइए।</li><br>
+<li>Have some more vegetables. — थोड़ी और सब्ज़ी लीजिए।</li><br>
+<li>The lunch was excellent. — दोपहर का भोजन बहुत अच्छा था।</li><br>
+<li>Thank you for the lunch. — भोजन के लिए धन्यवाद।</li><br>
+ </ol>
+ <ol>
+<h3>At Dinner (रात के भोजन के समय)</h3><br>
+<li>Dinner is ready. — रात का खाना तैयार है।</li><br>
+<li>Come and have dinner. — आइए और रात का खाना खाइए।</li><br>
+<li>What would you like for dinner? — आप रात के खाने में क्या लेना चाहेंगे?</li><br>
+<li>This curry is very tasty. — यह सब्ज़ी बहुत स्वादिष्ट है।</li><br>
+<li>Please pass the bread. — कृपया रोटी दीजिए।</li><br>
+<li>Would you like some dessert? — क्या आप कुछ मिठाई लेना चाहेंगे?</li><br>
+<li>I am full now. — अब मेरा पेट भर गया है।</li><br>
+<li>The dinner was wonderful. — रात का खाना बहुत अच्छा था।</li><br>
+<li>Let's clean the table. — चलो मेज़ साफ करते हैं।</li><br>
+<li>Good night, see you tomorrow. — शुभ रात्रि, कल मिलते हैं।</li><br>
+ </ol>
+ `,
+ day25: `
+ <h2>a new student and a teacher conversation</h2><br>
+ <ul>
+ <li>Teacher: Good morning. Are you a new student?</li><br>
+शिक्षक: सुप्रभात। क्या आप नए विद्यार्थी हैं?<br>
+
+<li>Student: Yes, ma'am/sir. I am a new student.</li><br>
+विद्यार्थी: जी हाँ, मैडम/सर। मैं नया विद्यार्थी हूँ।<br>
+
+<li>Teacher: What is your name?</li><br>
+शिक्षक: आपका नाम क्या है?<br>
+
+<li>Student: My name is Rahul.</li><br>
+विद्यार्थी: मेरा नाम राहुल है।<br>
+
+<li>Teacher: Where are you from?</li><br>
+शिक्षक: आप कहाँ से हैं?<br>
+
+<li>Student: I am from Varanasi.</li><br>
+विद्यार्थी: मैं वाराणसी से हूँ।<br>
+
+<li>Teacher: Which class do you study in?</li><br>
+शिक्षक: आप किस कक्षा में पढ़ते हैं?<br>
+
+<li>Student: I study in Class 8.</li><br>
+विद्यार्थी: मैं कक्षा 8 में पढ़ता हूँ।<br>
+
+<li>Teacher: Welcome to our school.</li><br>
+शिक्षक: हमारे विद्यालय में आपका स्वागत है।<br>
+
+<li>Student: Thank you, sir/ma'am.</li><br>
+विद्यार्थी: धन्यवाद, सर/मैडम।<br>
+
+<li>Teacher: Do you like English?</li><br>
+शिक्षक: क्या आपको अंग्रेज़ी पसंद है?<br>
+
+<li>Student: Yes, I like English very much.</li><br>
+विद्यार्थी: जी हाँ, मुझे अंग्रेज़ी बहुत पसंद है।<br>
+
+<li>Teacher: Very good. Study hard and do your best.</li><br>
+शिक्षक: बहुत अच्छा। मेहनत से पढ़ाई करें और अपना सर्वश्रेष्ठ दें।<br>
+
+<li>Student: I will, thank you.</li><br>
+विद्यार्थी: मैं ऐसा ही करूँगा/करूँगी, धन्यवाद।<br>
+ </ul>
+ `,
+ day26: `
+ <h2>animals</h2>
+ <ol>
+ <li>The dog is barking. — कुत्ता भौंक रहा है।</li><br>
+<li>The cat is sleeping. — बिल्ली सो रही है।</li><br>
+<li>The cow gives milk. — गाय दूध देती है।</li><br>
+<li>The horse runs fast. — घोड़ा तेज़ दौड़ता है।</li><br>
+<li>The lion is the king of the jungle. — शेर जंगल का राजा है।</li><br>
+<li>The elephant is a big animal. — हाथी एक बड़ा जानवर है।</li><br>
+<li>The monkey is climbing the tree. — बंदर पेड़ पर चढ़ रहा है।</li><br>
+<li>The rabbit is very cute. — खरगोश बहुत प्यारा है।</li><br>
+<li>The tiger is a wild animal. — बाघ एक जंगली जानवर है।</li><br>
+<li>Birds are flying in the sky. — पक्षी आकाश में उड़ रहे हैं।</li><br>
+ </ol>
+ `,
+ day27: `
+ <h2>getting ready for office</h2><br>
+ <ol>
+ <li>I wake up early in the morning.</li><br>
+मैं सुबह जल्दी उठता/उठती हूँ।<br>
+<li>I brush my teeth.</li><br>
+मैं अपने दाँत साफ करता/करती हूँ।<br>
+<li>I take a bath.</li><br>
+मैं स्नान करता/करती हूँ।<br>
+<li>I get dressed for the office.</li><br>
+मैं ऑफिस के लिए कपड़े पहनता/पहनती हूँ।<br>
+<li>I comb my hair.</li><br>
+मैं अपने बाल संवारता/संवारती हूँ।<br>
+<li>I have my breakfast.</li><br>
+मैं नाश्ता करता/करती हूँ।<br>
+<li>I pack my bag.</li><br>
+मैं अपना बैग तैयार करता/करती हूँ।<br>
+<li>I check my documents.</li><br>
+मैं अपने दस्तावेज़ जाँचता/जाँचती हूँ।<br>
+<li>I wear my shoes.</li><br>
+मैं अपने जूते पहनता/पहनती हूँ।<br>
+<li>I am ready for the office.</li><br>
+मैं ऑफिस जाने के लिए तैयार हूँ।<br>
+<li>I lock the door before leaving.</li><br>
+मैं निकलने से पहले दरवाज़ा बंद करता/करती हूँ।<br>
+<li>I leave for the office on time.</li><br>
+मैं समय पर ऑफिस के लिए निकलता/निकलती हूँ।<br>
+<li>Have a nice day at work.</li><br>
+आपका कार्यदिवस शुभ हो।<br>
+<li>Don't forget your ID card.</li><br>
+अपना पहचान पत्र लेना मत भूलिए।<br>
+<li>Let's go to the office.</li><br>
+चलिए ऑफिस चलते हैं।<br>
+ </ol>
+ `,
+ day28: `
+ <h2>at police station</h2><br>
+ <ol>
+<li> I want to file a complaint.</li><br>
+मैं एक शिकायत दर्ज कराना चाहता/चाहती हूँ।<br>
+<li>My mobile phone has been stolen.</li><br>
+मेरा मोबाइल फोन चोरी हो गया है।<br>
+<li>Please help me.</li><br>
+कृपया मेरी मदद कीजिए।<br>
+<li>When did the incident happen?</li><br>
+यह घटना कब हुई?<br>
+<li>Where did it happen?</li><br>
+यह कहाँ हुई?<br>
+<li>Do you have any proof?</li><br>
+क्या आपके पास कोई सबूत है?<br>
+<li>Please tell me the details.</li><br>
+कृपया मुझे पूरी जानकारी बताइए।<br>
+<li>We will investigate the matter.</li><br>
+हम इस मामले की जाँच करेंगे।<br>
+<li>Here is a copy of your complaint.</li><br>
+यह आपकी शिकायत की एक प्रति है।<br>
+<li>Thank you for your cooperation.</li><br>
+आपके सहयोग के लिए धन्यवाद।<br>
+ </ol>
+ `,
+ day29: `
+ <h2>at the post office</h2><br>
+ <ul>
+ <li>I want to send a letter.</li><br>
+मैं एक पत्र भेजना चाहता/चाहती हूँ।<br>
+<li>I need a stamp.</li><br>
+मुझे एक डाक टिकट चाहिए।<br>
+<li>How much is the postage charge?</li><br>
+डाक शुल्क कितना है?<br>
+<li>I want to send this parcel.</li><br>
+मैं यह पार्सल भेजना चाहता/चाहती हूँ।<br>
+<li>Where should I write the address?</li><br>
+मुझे पता कहाँ लिखना चाहिए?<br>
+<li>Please weigh this parcel.</li><br>
+कृपया इस पार्सल का वजन कर दीजिए।<br>
+<li>When will it reach its destination?</li><br>
+यह अपने गंतव्य तक कब पहुँचेगा?<br>
+<li>I would like to send it by speed post.</li><br>
+मैं इसे स्पीड पोस्ट से भेजना चाहता/चाहती हूँ।<br>
+<li>Can I track my parcel online?</li><br>
+क्या मैं अपने पार्सल को ऑनलाइन ट्रैक कर सकता/सकती हूँ?<br>
+<li>Thank you for your help.</li><br>
+आपकी सहायता के लिए धन्यवाद।<br>
+ </ul>
+ `,
+ day30: `
+ <h2>speech in online and offline shopping</h2>
+ Good morning everyone.<br>
+
+Today I am going to speak about online shopping and offline shopping.<br><br>
+
+Online shopping means buying products through the internet using mobile phones or computers. It is easy, fast, and convenient. We can shop anytime and compare prices from different websites. However, we cannot touch or check the product before buying.
+
+Offline shopping means buying products from physical stores or markets. In offline shopping, we can see, touch, and check the quality of products before purchasing. We can also get the product immediately. However, it takes more time and effort.
+
+Both online and offline shopping have their own advantages and disadvantages. We should choose the method that suits our needs.<br>
+
+Thank you.<br>
+
+<h3>हिंदी:</h3><br>
+
+सुप्रभात सभी को।<br>
+
+आज मैं ऑनलाइन शॉपिंग और ऑफलाइन शॉपिंग के बारे में बोलने जा रही हूँ।<br>
+
+ऑनलाइन शॉपिंग का मतलब इंटरनेट के माध्यम से मोबाइल या कंप्यूटर से सामान खरीदना है। यह आसान, तेज और सुविधाजनक होती है। हम कभी भी खरीदारी कर सकते हैं और अलग-अलग वेबसाइटों पर कीमतों की तुलना कर सकते हैं। लेकिन खरीदने से पहले हम सामान को छू या जांच नहीं सकते।
+
+ऑफलाइन शॉपिंग का मतलब दुकान या बाजार में जाकर सामान खरीदना है। इसमें हम सामान को देख सकते हैं, छू सकते हैं और उसकी गुणवत्ता जांच सकते हैं। साथ ही, सामान तुरंत मिल जाता है। लेकिन इसमें अधिक समय और मेहनत लगती है।
+
+ऑनलाइन और ऑफलाइन दोनों शॉपिंग के अपने-अपने फायदे और नुकसान हैं। हमें अपनी आवश्यकता के अनुसार सही विकल्प चुनना चाहिए।
+
+धन्यवाद<br>
+ `,
+ 
+};
+function showLesson(day){
+document.getElementById("lessonText").innerHTML=lessons[day];
+document.getElementById("popup").style.display="block";
+}
+
+function closeLesson(){
+document.getElementById("popup").style.display="none";
+}
+
+function changeColor(){
+const colors=["red","blue","green","purple","orange","deeppink"];
+document.getElementById("lessonText").style.color=
+colors[Math.floor(Math.random()*colors.length)];
+}
+</script>
+
+</body>
+</html>
